@@ -257,7 +257,7 @@ const IMAGE_BUCKET = "product-images";
 const STOCK_SUPABASE_URL = "https://btxmlgdmdvmtijmgfhhg.supabase.co";
 const STOCK_SUPABASE_KEY = "sb_publishable_Bn5HFGp4ESlKqT_mfZ7ttA_cpaIPAUm";
 const stockClient = window.supabase.createClient(STOCK_SUPABASE_URL, STOCK_SUPABASE_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
-const senderAgentId = new URLSearchParams(location.search).get('agent_id');
+
 let stockByCode = new Map(), stockLoaded = false, stockLoadError = false;
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const categories=[['Все товары','✦'],['Уборка','🧽'],['Стирка','🫧'],['Косметика','🧴'],['Личная гигиена','♡'],['Для дома','⌂'],['Сладости','🍬'],['Прочее','⋯'],['Акция','★']];
@@ -400,7 +400,7 @@ document.getElementById('sendButton').addEventListener('click',async()=>{
  try{
   const {data,error}=await stockClient.rpc('vita_public_submit_catalog_order',{
    p_shop_name:shop,p_phone:phone,p_items:payload,p_comment:comment||null,
-   p_location:locationText,p_payment_type:paymentType,p_due_date:debtDueDate,p_sales_rep_id:senderAgentId||null
+   p_location:locationText,p_payment_type:paymentType,p_due_date:debtDueDate
   });
   if(error)throw error;
   if(!data||!data.order_id)throw new Error('Сервер не вернул номер заявки');

@@ -385,6 +385,7 @@ document.getElementById('sendButton').addEventListener('click',async()=>{
  if(paymentType==='debt'&&(!debtDueDate||debtDueDate<localDateString())){alert('Для оплаты в долг укажите дату выплаты — сегодня или позже.');debtDueInput.focus();return;}
  const comment=document.getElementById('comment').value.trim();
  if(!shop||!phone||!enteredLocation){alert('Введите название магазина, номер телефона и местоположение.');return}
+ if(!senderAgentId){alert('Заказ не привязан к агенту. Откройте каталог через кнопку «Каталог товаров VITA» в своём аккаунте VITANET, чтобы в заказе автоматически отображалось ваше имя.');return;}
  const button=document.getElementById('sendButton');
  button.disabled=true;button.textContent='Отправляем заказ…';
  // GPS is optional: the manually entered shop location is enough to submit an order.

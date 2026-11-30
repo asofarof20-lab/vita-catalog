@@ -337,35 +337,41 @@ async function loadProducts(){
     container.innerHTML='<p class="empty">Ошибка загрузки каталога: '+esc(error.message||'неизвестная ошибка')+'. Проверь доступ на чтение таблицы products (RLS) и настройки Supabase.</p>';
   }
 }
+let stockReloadPromise=null;
 async function loadStock(){
-  try{
+  if(stockReloadPromise)return stockReloadPromise;
+  stockReloadPromise=(async()=>{
+   try{
     let all=[],from=0;
     while(from<50000){
-      const {data,error}=await stockClient.rpc('vita_public_stock').range(from,from+999);
+      const {data,error}=await stockClient.rpc('vita_public_stock_v2').range(from,from+999);
       if(error)throw error;
       const batch=data||[];all=all.concat(batch);
       if(batch.length<1000)break;
       from+=1000;
     }
-    stockByCode=new Map(all.map(x=>[String(x.product_code),Number(x.quantity)]));
+    stockByCode=new Map(all.map(x=>[String(x.product_code),{quantity:Number(x.quantity),is_active:x.is_active!==false}]));
     stockLoaded=true;stockLoadError=false;renderProducts();
-  }catch(error){
+   }catch(error){
     stockLoaded=false;stockLoadError=true;
     console.warn('Не удалось загрузить остатки VITANET:',error);
     renderProducts();
-  }
+   }finally{stockReloadPromise=null}
+  })();
+  return stockReloadPromise;
 }
 function stockText(p){
   if(!stockLoaded)return stockLoadError?'Остаток временно недоступен':'Проверяем остаток…';
-  const q=stockByCode.get(String(p.id));
-  return q===undefined?'На складе не указан':q>0?'На складе: '+q+' шт.':'Нет в наличии';
+  const stock=stockByCode.get(String(p.id));
+  if(!stock)return 'На складе не указан';
+  return !stock.is_active||stock.quantity<=0?'Нет в наличии':'На складе: '+stock.quantity+' шт.';
 }
 function renderCategories(){document.getElementById('categories').innerHTML=categories.map(([n,i])=>`<button class="cat ${n===activeCategory?'active':''}" data-category="${esc(n)}">${i} ${esc(n)}</button>`).join('')}
 function filtered(){let a=products.map((p,i)=>({...p,key:i})).filter(p=>(activeCategory==='Все товары'||(activeCategory==='Акция'?Boolean(p.note):p.category===activeCategory))&&`${p.name} ${p.id} ${p.variant} ${p.category}`.toLowerCase().includes(query));let s=document.getElementById('sort').value;if(s==='name')a.sort((x,y)=>x.name.localeCompare(y.name,'ru'));if(s==='priceUp')a.sort((x,y)=>x.price-y.price);if(s==='priceDown')a.sort((x,y)=>y.price-x.price);return a}
 function renderProducts(){let a=filtered();document.getElementById('results').textContent=`Найдено товаров: ${a.length} из ${products.length}`;document.getElementById('products').innerHTML=a.length?a.map(p=>`<article class="product">${p.note?`<span class="pill">${p.note.includes('Акция')?'Акция':'Предложение'}</span>`:''}<div class="placeholder">${p.image_srcs?.length?`<div class="photo-stack">${p.image_srcs.map((u,i)=>`<img class="product-photo ${i===0?'active':''}" src="${esc(u)}" alt="${esc(p.name)}" loading="lazy" data-photo-index="${i}">`).join('')}${p.image_srcs.length>1?`<button class="photo-nav prev" type="button" aria-label="Предыдущее фото" data-photo-step="-1">‹</button><span class="photo-count">1/${p.image_srcs.length}</span><button class="photo-nav next" type="button" aria-label="Следующее фото" data-photo-step="1">›</button>`:''}</div>`:`<div><b>▧</b><small>Фото пока нет</small></div>`}</div><h3>${esc(p.name)}</h3><p class="variant">${esc(p.variant||'')}</p><p class="meta">Код: ${esc(p.id)}${p.pack?` · В коробке: ${p.pack} шт.`:''} · ${stockText(p)}</p><p class="note ${p.note?'':'blank-note'}">${p.note?esc(p.note):'—'}</p><div class="price">${money(p.price)} <small>/ шт.</small></div><div class="qty"><button data-qty="${p.key}" data-delta="-1" aria-label="Уменьшить">−</button><strong>${cart[p.key]||0}</strong><button data-qty="${p.key}" data-delta="1" aria-label="Увеличить">+</button></div></article>`).join(''):'<p class="empty">Ничего не найдено. Попробуйте изменить поиск.</p>'}
 function renderCart(){let total=0;let a=products.map((p,i)=>({...p,key:i})).filter(p=>(cart[p.key]||0)>0);document.getElementById('cartItems').innerHTML=a.length?a.map(p=>{let q=cart[p.key],sum=q*p.price;total+=sum;return `<div class="cartItem"><b>${esc(p.name)}</b><small>Код: ${esc(p.id)} · ${money(p.price)} / шт.</small><div class="cartRow"><div class="qty"><button data-cartqty="${p.key}" data-delta="-1">−</button><strong>${q}</strong><button data-cartqty="${p.key}" data-delta="1">+</button></div><strong>${money(sum)}</strong></div></div>`}).join(''):'<div class="empty">Корзина пока пуста. Добавьте товары из каталога.</div>';document.getElementById('total').textContent=money(total)}
 function render(){renderCategories();renderProducts();renderCart()}
-function change(i,d){const p=products[i];if(stockLoaded&&d>0){const available=stockByCode.get(String(p?.id))||0;if((cart[i]||0)+d>available){alert(available>0?'Доступно на складе: '+available+' шт.':'Товар пока не числится на складе.');return}}cart[i]=Math.max(0,(cart[i]||0)+d);render()}
+function change(i,d){const p=products[i];if(stockLoaded&&d>0){const available=stockByCode.get(String(p?.id))?.quantity||0;if((cart[i]||0)+d>available){alert(available>0?'Доступно на складе: '+available+' шт.':'Товар пока не числится на складе.');return}}cart[i]=Math.max(0,(cart[i]||0)+d);render()}
 document.getElementById('search').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();renderProducts()});
 document.getElementById('searchBtn').addEventListener('click',()=>document.getElementById('catalog').scrollIntoView({behavior:'smooth'}));
 document.getElementById('sort').addEventListener('change',renderProducts);
@@ -415,4 +421,6 @@ document.getElementById('sendButton').addEventListener('click',async()=>{
 render();
 loadProducts();
 loadStock();
+stockClient.channel('vita-stock-live').on('postgres_changes',{event:'*',schema:'public',table:'vita_stock'},()=>loadStock()).subscribe();
+setInterval(loadStock,15000);
 </script></body></html>

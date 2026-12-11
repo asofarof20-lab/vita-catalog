@@ -240,133 +240,133 @@ header{background:linear-gradient(110deg,#fffdf5,#f0f5e9);border-bottom:1px soli
 
 
 
-/* VITA LUXURY NEW YEAR — visual-only theme */
+/* VITA CHRISTMAS FESTIVE — только оформление, функции каталога не меняются */
 :root{
- --pink:#a87532;--pink2:#c79a55;--navy:#5b4528;--gold:#d8ad62;
- --cream:#fffaf0;--text:#443a2d;--muted:#8b7b65;--line:#eadfc9;--white:#fff;
+ --pink:#c51f35;--pink2:#f9e2e3;--navy:#174b35;--gold:#f5c84c;
+ --cream:#fffaf0;--text:#26352c;--muted:#68766b;--line:#e8dfc9;--white:#fff;
 }
-html{background:#fbf7ee}
+html,body{background:#f4f8f1;color:#26352c}
 body{
- color:#443a2d;
  background:
-  radial-gradient(ellipse at 8% 8%,#fff4d8 0,transparent 32%),
-  radial-gradient(ellipse at 92% 15%,#f8e8d4 0,transparent 34%),
-  linear-gradient(180deg,#fffdf7 0%,#f8f2e7 58%,#fffaf1 100%);
+  radial-gradient(ellipse at 10% 8%,#e4f3ff 0,transparent 30%),
+  linear-gradient(180deg,#f5fbff 0%,#f7f8ef 55%,#fff8ec 100%);
 }
 header{
- color:#fffaf0;background:linear-gradient(105deg,#403322,#72552e 52%,#a98249);
- border-bottom:2px solid #e7c982;box-shadow:0 7px 25px #73572d25;
+ position:sticky;color:#fff;background:linear-gradient(105deg,#0d4935,#176443 55%,#0c422f);
+ border-bottom:3px solid #e9bd42;box-shadow:0 7px 22px #123d2a35;
 }
-.brand{color:#fff9ed}
-.brand small{color:#f7dfaa}
-.brand b{text-shadow:0 2px 14px #f4d58b55}
-.search input,input,textarea,select,#sort{
- color:#443a2d;background:#fffefa;border:1px solid #e4d5b8;
- box-shadow:0 3px 12px #8c6c3510;
+header::after{
+ content:"";position:absolute;z-index:6;pointer-events:none;left:0;right:0;bottom:0;height:9px;
+ background:
+ radial-gradient(circle at 3% 50%,#ffdf58 0 4px,transparent 5px),
+ radial-gradient(circle at 10% 50%,#f44c55 0 4px,transparent 5px),
+ radial-gradient(circle at 17% 50%,#69d9ff 0 4px,transparent 5px),
+ radial-gradient(circle at 24% 50%,#ffdf58 0 4px,transparent 5px),
+ radial-gradient(circle at 31% 50%,#f44c55 0 4px,transparent 5px),
+ radial-gradient(circle at 38% 50%,#69d9ff 0 4px,transparent 5px),
+ radial-gradient(circle at 45% 50%,#ffdf58 0 4px,transparent 5px),
+ radial-gradient(circle at 52% 50%,#f44c55 0 4px,transparent 5px),
+ radial-gradient(circle at 59% 50%,#69d9ff 0 4px,transparent 5px),
+ radial-gradient(circle at 66% 50%,#ffdf58 0 4px,transparent 5px),
+ radial-gradient(circle at 73% 50%,#f44c55 0 4px,transparent 5px),
+ radial-gradient(circle at 80% 50%,#69d9ff 0 4px,transparent 5px),
+ radial-gradient(circle at 87% 50%,#ffdf58 0 4px,transparent 5px),
+ radial-gradient(circle at 94% 50%,#f44c55 0 4px,transparent 5px);
+ filter:drop-shadow(0 0 5px #ffe58a);
 }
-.search input::placeholder,input::placeholder,textarea::placeholder{color:#a99a83}
-.search button,.primary,.add{
- color:#fff;background:linear-gradient(125deg,#b68a49,#e0bd78 52%,#a77a3b);
- border:1px solid #f3d99e;box-shadow:0 5px 16px #98703a35;
-}
-.nav{color:#f6e5c2}
+.brand{color:#fff}
+.brand small{color:#ffe7a0}
+.search input,input,textarea,select,#sort{color:#26352c;background:#fff;border:1px solid #d9e4d8}
+.search button,.primary,.add{color:#fff;background:linear-gradient(120deg,#c51f35,#e34445);border:1px solid #f7b6a8;box-shadow:0 4px 13px #9c1b2933}
+.nav{color:#fff0c2}
 .hero{
  position:relative;isolation:isolate;overflow:hidden;
  background:
-  radial-gradient(circle at 10% 20%,#fff 0 2px,transparent 4px),
-  radial-gradient(circle at 82% 26%,#fff8 0 3px,transparent 5px),
-  linear-gradient(112deg,#fffaf0 0%,#f7ead4 48%,#ead8b8 100%);
- border:1px solid #e7d1a5;border-bottom:4px solid #c59a55;
- box-shadow:0 12px 30px #80643b20,inset 0 0 45px #fff8e5;
+  radial-gradient(ellipse at 50% 0%,#fff 0 15%,transparent 60%),
+  linear-gradient(115deg,#dff1ff 0%,#f7fcff 42%,#e6f3ff 72%,#fef3dc 100%);
+ border-top:1px solid #fff;border-bottom:5px solid #c51f35;
+ box-shadow:inset 0 0 55px #fff,0 10px 24px #174b3520;
 }
-.hero::before,.hero::after{content:"";position:absolute;pointer-events:none;z-index:-1}
 .hero::before{
- inset:0;opacity:.85;
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.9;
  background:
-  radial-gradient(4px 4px at 7% 25%,#fff 98%,transparent),
-  radial-gradient(3px 3px at 19% 70%,#e6c987 98%,transparent),
-  radial-gradient(5px 5px at 35% 16%,#fff 98%,transparent),
-  radial-gradient(3px 3px at 55% 78%,#d7b46e 98%,transparent),
-  radial-gradient(4px 4px at 72% 22%,#fff 98%,transparent),
-  radial-gradient(3px 3px at 91% 72%,#e8c77f 98%,transparent);
+  radial-gradient(4px 4px at 8% 20%,#fff 98%,transparent),
+  radial-gradient(3px 3px at 18% 75%,#fff 98%,transparent),
+  radial-gradient(5px 5px at 34% 16%,#fff 98%,transparent),
+  radial-gradient(3px 3px at 58% 68%,#fff 98%,transparent),
+  radial-gradient(4px 4px at 78% 24%,#fff 98%,transparent),
+  radial-gradient(3px 3px at 92% 72%,#fff 98%,transparent);
 }
 .hero::after{
- width:300px;height:300px;right:-70px;bottom:-165px;border-radius:50%;
- background:radial-gradient(circle,#fff8df 0 12%,#e4c68b55 13% 30%,transparent 68%);
+ content:"";position:absolute;z-index:-1;left:-5%;right:-5%;top:0;height:22px;
+ background:repeating-linear-gradient(100deg,transparent 0 28px,#1b6846 29px 32px,transparent 33px 58px);
+ border-top:5px solid #176443;border-radius:0 0 50% 50%;
 }
-.hero-inner{position:relative;z-index:1}
-.eyebrow{color:#a47a3e}
-.hero h1{color:#604a2b;text-shadow:0 2px 12px #fff9e8}
-.hero p{color:#78664b}
-.hero .trust span{
- color:#74582f;background:#fffdf2cc;border:1px solid #e7d3aa;
- box-shadow:0 3px 10px #9c78301a;
-}
+.hero-inner{position:relative;min-height:210px;justify-content:center;text-align:center}
+.hero-inner>div:first-child{max-width:900px}
 .hero-inner>div:first-child::before{
- content:"✧  VITA • СКАЗОЧНЫЙ НОВЫЙ ГОД  ✧";
- display:inline-block;margin:0 0 12px;padding:8px 16px;
- border:1px solid #d5b779;border-radius:30px;color:#80602f;
- background:linear-gradient(90deg,#fffdf4,#f5e5c5,#fff9e9);
- box-shadow:0 4px 14px #a9854522;
- font:800 11px Arial,sans-serif;letter-spacing:1.3px;
+ content:"🎄  ✨  🎁  СКАЗОЧНЫЙ НОВЫЙ ГОД  🎁  ✨  🎄";
+ display:block;margin:0 auto 10px;color:#b51f32;font-weight:900;letter-spacing:1px;font-size:clamp(11px,1.4vw,15px);
+ text-shadow:0 1px #fff;
 }
+.eyebrow{color:#c51f35;font-weight:800}
+.hero h1{color:#145238;text-shadow:0 2px #fff,0 4px 14px #fff}
+.hero p{color:#42614e}
+.hero .trust span{color:#145238;background:#ffffffd9;border:1px solid #c9dfce;box-shadow:0 3px 10px #174b3518}
 .hero-mark{
- position:relative;color:#9a7139;text-shadow:0 3px 18px #fff;
+ display:block;position:absolute;right:4%;top:50%;transform:translateY(-50%);
+ width:210px;height:150px;font-size:0;opacity:1;
 }
-.hero-mark::before,.hero-mark::after{
- position:absolute;display:block;z-index:2;
- font-family:Arial,sans-serif;filter:drop-shadow(0 5px 5px #72552e30);
+.hero-mark::before,.hero-mark::after{position:absolute;display:block;font-family:Arial,sans-serif;filter:drop-shadow(0 5px 6px #183d2b35)}
+.hero-mark::before{content:"🎅";font-size:clamp(76px,9vw,118px);left:0;top:0;transform:rotate(-9deg)}
+.hero-mark::after{content:"⛄";font-size:clamp(70px,8vw,105px);right:0;bottom:-8px;transform:rotate(7deg)}
+.hero-inner::before{
+ content:"🎄";position:absolute;left:3%;bottom:4px;font-size:clamp(70px,9vw,112px);
+ filter:drop-shadow(0 5px 5px #174b3530);
 }
-.hero-mark::before{content:"🎅";font-size:clamp(42px,6vw,76px);top:-28px;left:-4px;transform:rotate(-12deg)}
-.hero-mark::after{content:"☃️";font-size:clamp(42px,6vw,76px);right:-10px;bottom:-22px;transform:rotate(8deg)}
-main{color:#443a2d}
-.cat{color:#755b37;background:#fffdf8;border:1px solid #e6d8bd;box-shadow:0 3px 10px #8c6c3510}
-.cat.active{color:#fff;background:linear-gradient(120deg,#b58a4b,#d8b36f);border-color:#eddaa9;box-shadow:0 5px 14px #9b773733}
-.heading h2,.cart h2{color:#70552f}
-.muted{color:#8b7b65}
-.product{
- color:#514532;background:linear-gradient(150deg,#fffefa,#fbf5e9);
- border:1px solid #e8dcc6;box-shadow:0 8px 22px #80643b16,0 0 0 1px #fff inset;
-}
-.product h3{color:#66502e}
-.variant,.meta{color:#8b7b65}
-.meta strong{color:#a77a32}
-.pill{color:#fff;background:linear-gradient(120deg,#c59a55,#9b7137)}
-.placeholder{background:linear-gradient(145deg,#fff9e9,#f5ead8);border:1px solid #eadfc9;box-shadow:inset 0 0 22px #b38a4b10}
+.heading h2,.cart h2,.price{color:#145238}
+.cat{color:#145238;background:#fff;border:1px solid #d5e3d5}
+.cat.active{color:#fff;background:#c51f35;border-color:#c51f35}
+.product{color:#26352c;background:linear-gradient(145deg,#fff,#f8fcf7);border:1px solid #dce8dc;box-shadow:0 6px 18px #174b3515}
+.product h3{color:#174b35}
+.variant,.meta,.muted{color:#68766b}
+.pill{background:#c51f35;color:#fff}
+.placeholder{background:#f4f9f4;border:1px solid #dce8dc;box-shadow:inset 0 0 18px #d8eadb}
 .product-photo{background:#fff}
-.note{color:#91672e;background:#fff3d9;border:1px solid #eed6a7}
-.price{color:#a47735}
-.qty button,.cartRow .qty button{color:#fff;background:linear-gradient(120deg,#bd9555,#98703b);border:1px solid #e7cb91;box-shadow:0 3px 9px #98703a25}
-.cart{color:#514532;background:linear-gradient(145deg,#fffefa,#f8f0e2);border:1px solid #e5d5b8;box-shadow:0 9px 25px #80643b18}
-.cartItem{border-color:#eadfc9}
-.cartItem small{color:#8b7b65}
-.empty{color:#9c8d76}
-.checkout-details{background:linear-gradient(125deg,#fff8e8,#f6eddd 60%,#fffaf0);border:1px solid #e7d5b1}
-.checkout-details h3,.form label{color:#806034}
-.form input,.form textarea{color:#443a2d;background:#fffefa;border:1px solid #e2d2b3}
-.form input:focus,.form textarea:focus{outline:2px solid #d0aa68}
-.whatsapp{color:#fff;background:linear-gradient(120deg,#20b979,#078b60);border:1px solid #8cdbad;box-shadow:0 5px 18px #07965d30}
-.footer{color:#fffaf0;background:linear-gradient(105deg,#493a27,#806036 55%,#aa8249);border-top:3px solid #e6c47f}
-#sort{color:#443a2d;background:#fffefa;border-color:#e4d5b8}
+.note{color:#8b2632;background:#fff0ed;border:1px solid #f2d0c9}
+.qty button,.cartRow .qty button{color:#fff;background:#176443;border:1px solid #9bc9a8;box-shadow:0 3px 8px #174b3520}
+.cart{color:#26352c;background:linear-gradient(145deg,#fff,#f4faf3);border:1px solid #d5e3d5;box-shadow:0 8px 22px #174b3518}
+.cartItem{border-color:#e0e9dc}
+.checkout-details{background:linear-gradient(125deg,#f0f8ef,#fff9ed);border:1px solid #d6e5d3}
+.checkout-details h3,.form label{color:#145238}
+.form input,.form textarea{background:#fff;border:1px solid #cbdcca}
+.form input:focus,.form textarea:focus{outline:2px solid #72ae80}
+.whatsapp{color:#fff;background:linear-gradient(120deg,#19a765,#087b4c);border:1px solid #8cdbad;box-shadow:0 5px 15px #07965d30}
+.footer{color:#fff8e7;background:linear-gradient(105deg,#0d4935,#176443 60%,#0c422f);border-top:4px solid #e9bd42}
 body::before{
  content:"";position:fixed;inset:-20% 0 0;z-index:8;pointer-events:none;
  background-image:
   radial-gradient(3px 3px at 18px 32px,#fff 98%,transparent),
-  radial-gradient(2px 2px at 88px 118px,#e8d09a 98%,transparent),
-  radial-gradient(4px 4px at 158px 58px,#fff8e8 98%,transparent),
-  radial-gradient(2px 2px at 238px 178px,#d9b875 98%,transparent),
-  radial-gradient(3px 3px at 318px 88px,#fff 98%,transparent);
- background-size:360px 230px;opacity:.72;animation:vitaSnow 17s linear infinite;
+  radial-gradient(2px 2px at 88px 118px,#d9f1ff 98%,transparent),
+  radial-gradient(4px 4px at 158px 58px,#fff 98%,transparent),
+  radial-gradient(2px 2px at 238px 178px,#fff 98%,transparent),
+  radial-gradient(3px 3px at 318px 88px,#eaf7ff 98%,transparent);
+ background-size:360px 230px;opacity:.85;animation:vitaChristmasSnow 12s linear infinite;
 }
-@keyframes vitaSnow{from{transform:translateY(-30px)}to{transform:translateY(230px)}}
+@keyframes vitaChristmasSnow{from{transform:translateY(-30px)}to{transform:translateY(230px)}}
 @media(prefers-reduced-motion:reduce){body::before{animation:none}}
 @media(max-width:700px){
- .hero-inner>div:first-child::before{font-size:9px;letter-spacing:.7px}
- .hero-mark{padding:10px 12px}
- .hero-mark::before{top:-15px;left:-16px}
- .hero-mark::after{right:-15px;bottom:-15px}
- .cart{background:linear-gradient(145deg,#fffefa,#f8f0e2)}
+ .hero{padding:18px 12px}
+ .hero-inner{min-height:0}
+ .hero-inner>div:first-child::before{font-size:10px;letter-spacing:.2px}
+ .hero h1{font-size:29px}
+ .hero-mark{position:static;transform:none;width:auto;height:78px;margin:4px auto 0;display:flex;justify-content:center;gap:25px}
+ .hero-mark::before{font-size:64px;left:calc(50% - 75px);top:0}
+ .hero-mark::after{font-size:60px;right:calc(50% - 75px);bottom:0}
+ .hero-inner::before{left:2px;bottom:2px;font-size:48px;opacity:.75}
+ .trust{display:flex;justify-content:center;flex-wrap:wrap}
 }
+@media(max-width:390px){.hero-inner>div:first-child::before{font-size:9px}.hero h1{font-size:26px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 </head>

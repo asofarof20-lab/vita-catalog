@@ -240,119 +240,120 @@ header{background:linear-gradient(110deg,#fffdf5,#f0f5e9);border-bottom:1px soli
 
 
 
-/* VITA BRIGHT NEW YEAR THEME — visual-only overrides */
+/* VITA NEON CHRISTMAS — visual-only theme */
 :root{
- --pink:#ef3158;--pink2:#d91e49;--navy:#1767a8;--gold:#f5b82e;
- --cream:#f2fbff;--text:#20324b;--muted:#65758b;--line:#dceaf5;--white:#ffffff;
+ --pink:#ff4fd8;--pink2:#d946ef;--navy:#172b67;--gold:#ffe66d;
+ --cream:#f4f7ff;--text:#17264d;--muted:#68769b;--line:#dce4ff;--white:#fff;
 }
-html{background:#eaf7ff}
+html{background:#eef2ff}
 body{
- color:#20324b;
+ color:#17264d;
  background:
-  radial-gradient(ellipse at 8% 12%,#ffe6f1 0,transparent 32%),
-  radial-gradient(ellipse at 92% 18%,#d8f8ff 0,transparent 34%),
-  linear-gradient(180deg,#f5fcff 0%,#eaf6ff 48%,#fff5e9 100%);
+  radial-gradient(ellipse at 8% 8%,#d9f8ff 0,transparent 30%),
+  radial-gradient(ellipse at 92% 12%,#f9d9ff 0,transparent 32%),
+  radial-gradient(ellipse at 50% 100%,#dce5ff 0,transparent 42%),
+  linear-gradient(180deg,#f8fbff,#edf2ff 55%,#f9f0ff);
 }
 header{
- color:#1e3553;background:linear-gradient(100deg,#fffffffa,#e8f8fffa 55%,#fff0f4fa);
- border-bottom:3px solid #f5c34f;box-shadow:0 5px 22px #3975a51c;
+ color:#fff;background:linear-gradient(105deg,#101d50,#263b91 48%,#552b91);
+ border-bottom:1px solid #9c7cff;box-shadow:0 8px 30px #293a9a35;
 }
-.brand{color:#174f83}
-.brand small{color:#e33d65}
-.brand b{text-shadow:0 2px 14px #65c9ee66}
+.brand{color:#fff}
+.brand small{color:#8ff7ff}
+.brand b{text-shadow:0 0 18px #68eaff99}
 .search input,input,textarea,select,#sort{
- color:#20324b;background:#fff;border:1px solid #c8dfef;
- box-shadow:0 2px 8px #4282a510;
+ color:#17264d;background:#fff;border:1px solid #cbd7ff;
+ box-shadow:0 3px 12px #5269b51a;
 }
-.search input::placeholder,input::placeholder,textarea::placeholder{color:#8b9bad}
+.search input::placeholder,input::placeholder,textarea::placeholder{color:#8995b4}
 .search button,.primary,.add{
- color:#fff;background:linear-gradient(135deg,#ff5470,#e51d4e 60%,#bd174c);
- border:1px solid #ff8798;box-shadow:0 5px 15px #e51d4e35;
+ color:#fff;background:linear-gradient(120deg,#12cce8,#526bff 48%,#d946ef);
+ border:1px solid #a9eaff;box-shadow:0 0 18px #6b69ff55,0 5px 16px #263b9140;
 }
-.nav{color:#1767a8}
+.nav{color:#a9f5ff}
 .hero{
  position:relative;isolation:isolate;overflow:hidden;
  background:
-  radial-gradient(circle at 10% 20%,#ffffff80 0 3px,transparent 4px),
-  radial-gradient(circle at 88% 26%,#fff8 0 4px,transparent 5px),
-  linear-gradient(112deg,#21bde0 0%,#477fe5 32%,#a65be0 63%,#f45b88 100%);
- border:0;border-bottom:5px solid #f5c34f;
- box-shadow:inset 0 -20px 45px #702a9b18;
+  radial-gradient(circle at 12% 18%,#ffffffa8 0 2px,transparent 4px),
+  radial-gradient(circle at 82% 28%,#fff9 0 3px,transparent 5px),
+  linear-gradient(112deg,#071944 0%,#174b9e 30%,#5835b5 64%,#a52e9c 100%);
+ border:1px solid #8cecff;border-bottom:3px solid #ff62dc;
+ box-shadow:0 12px 35px #4239a64d,inset 0 0 45px #54dfff22;
 }
 .hero::before,.hero::after{content:"";position:absolute;pointer-events:none;z-index:-1}
 .hero::before{
- inset:0;opacity:.8;
+ inset:0;opacity:.9;
  background:
-  radial-gradient(5px 5px at 7% 25%,#fff 98%,transparent),
-  radial-gradient(4px 4px at 19% 70%,#fff8 98%,transparent),
-  radial-gradient(6px 6px at 35% 16%,#ffe78d 98%,transparent),
-  radial-gradient(4px 4px at 55% 78%,#fff 98%,transparent),
-  radial-gradient(5px 5px at 72% 22%,#fff8 98%,transparent),
-  radial-gradient(4px 4px at 91% 72%,#ffe78d 98%,transparent);
+  radial-gradient(4px 4px at 7% 25%,#fff 98%,transparent),
+  radial-gradient(3px 3px at 19% 70%,#8ffaff 98%,transparent),
+  radial-gradient(5px 5px at 35% 16%,#ffe66d 98%,transparent),
+  radial-gradient(3px 3px at 55% 78%,#fff 98%,transparent),
+  radial-gradient(4px 4px at 72% 22%,#ff8be9 98%,transparent),
+  radial-gradient(3px 3px at 91% 72%,#8ffaff 98%,transparent);
 }
 .hero::after{
- width:240px;height:240px;right:-35px;bottom:-130px;border-radius:50%;
- background:radial-gradient(circle,#ffe27c88 0 12%,#fff5 13% 16%,transparent 68%);
+ width:270px;height:270px;right:-60px;bottom:-145px;border-radius:50%;
+ background:radial-gradient(circle,#8ffaff55 0 12%,#d946ef33 13% 25%,transparent 68%);
+ filter:blur(2px);
 }
 .hero-inner{position:relative;z-index:1}
-.eyebrow{color:#fff4a8}
-.hero h1{color:#fff;text-shadow:0 3px 18px #233d8b66}
-.hero p{color:#f7fbff}
+.eyebrow{color:#9ffaff}
+.hero h1{color:#fff;text-shadow:0 0 24px #64eaff99,0 3px 18px #090d3b}
+.hero p{color:#e8f3ff}
 .hero .trust span{
- color:#fff;background:#ffffff24;border:1px solid #ffffff80;
- box-shadow:0 3px 12px #233d8b20;
+ color:#fff;background:#ffffff18;border:1px solid #a7eaff99;
+ box-shadow:0 0 14px #65eaff22;
 }
 .hero-inner>div:first-child::before{
- content:"🎄  СКАЗОЧНЫЙ НОВЫЙ ГОД  ✨";
+ content:"✦  NEON WINTER • VITA  ✦";
  display:inline-block;margin:0 0 12px;padding:8px 16px;
- border:1px solid #fff9;border-radius:30px;color:#fff;
- background:linear-gradient(90deg,#f52d67cc,#7849d9cc);
- box-shadow:0 5px 18px #253d9950;
- font:800 11px Arial,sans-serif;letter-spacing:1.4px;
+ border:1px solid #8ffaff;border-radius:30px;color:#fff;
+ background:linear-gradient(90deg,#06aeca99,#8748d9bb,#e33ab399);
+ box-shadow:0 0 18px #4feaff66;
+ font:800 11px Arial,sans-serif;letter-spacing:1.7px;
 }
-main{color:#20324b}
-.cat{color:#285174;background:#fff;border:1px solid #c9e2f2;box-shadow:0 3px 10px #3479a512}
-.cat.active{color:#fff;background:linear-gradient(135deg,#16b9d4,#3578e6);border-color:#68d8ed;box-shadow:0 5px 15px #2789d444}
-.heading h2,.cart h2{color:#174f83}
-.muted{color:#71839a}
+main{color:#17264d}
+.cat{color:#334b86;background:#fff;border:1px solid #cbd7ff;box-shadow:0 4px 13px #5269b51a}
+.cat.active{color:#fff;background:linear-gradient(110deg,#10bdd8,#5365f5 55%,#c53ed8);border-color:#9df5ff;box-shadow:0 0 17px #6474ff66}
+.heading h2,.cart h2{color:#283b86}
+.muted{color:#7482a7}
 .product{
- color:#263c57;background:linear-gradient(155deg,#fff,#f4fbff);
- border:1px solid #cde4f3;box-shadow:0 8px 22px #3479a51b;
+ color:#26365f;background:linear-gradient(150deg,#fffffffa,#f1f5ff);
+ border:1px solid #cbd7ff;box-shadow:0 9px 26px #344ca51c,0 0 0 1px #fff inset;
 }
-.product h3{color:#174f83}
-.variant,.meta{color:#687e95}
-.meta strong{color:#d28a12}
-.pill{color:#fff;background:linear-gradient(135deg,#ffb52f,#f0783e)}
-.placeholder{background:linear-gradient(145deg,#e3f8ff,#fff0f5);border:1px solid #d4e9f4;box-shadow:inset 0 0 22px #4b9dc410}
+.product h3{color:#253b83}
+.variant,.meta{color:#6d7ba0}
+.meta strong{color:#b37a12}
+.pill{color:#fff;background:linear-gradient(120deg,#ff65c7,#9a4de7)}
+.placeholder{background:linear-gradient(145deg,#e2faff,#f4e7ff);border:1px solid #d7dfff;box-shadow:inset 0 0 25px #7c78ff18}
 .product-photo{background:#fff}
-.note{color:#a9274a;background:#ffe5ed;border:1px solid #ffc5d5}
-.price{color:#e13a62}
-.qty button,.cartRow .qty button{color:#fff;background:linear-gradient(135deg,#20b9a0,#119879);border:1px solid #74dfc9;box-shadow:0 3px 9px #11987925}
-.cart{color:#243b57;background:linear-gradient(145deg,#fff,#f1fbff);border:1px solid #bfe1f2;box-shadow:0 9px 25px #3479a51c}
-.cartItem{border-color:#d8eaf4}
-.cartItem small{color:#71839a}
-.empty{color:#8294a8}
-.checkout-details{background:linear-gradient(135deg,#e5fbf5,#e9f5ff 60%,#fff0f4);border:1px solid #b8e6dc}
-.checkout-details h3,.form label{color:#176b70}
-.form input,.form textarea{color:#20324b;background:#fff;border:1px solid #b9d9e9}
-.form input:focus,.form textarea:focus{outline:2px solid #38bfd0}
-.whatsapp{color:#fff;background:linear-gradient(135deg,#21c77a,#07965d);border:1px solid #75e4a9;box-shadow:0 5px 18px #07965d35}
-.footer{color:#fff;background:linear-gradient(100deg,#197fba,#6155c9 55%,#d94e83);border-top:4px solid #f5c34f}
-#sort{color:#20324b;background:#fff;border-color:#c8dfef}
+.note{color:#8735a2;background:#f8e7ff;border:1px solid #e9c6ff}
+.price{color:#b52fbe;text-shadow:0 0 12px #e9aaff55}
+.qty button,.cartRow .qty button{color:#fff;background:linear-gradient(120deg,#08b9d5,#4664ec);border:1px solid #8ffaff;box-shadow:0 0 12px #24bfe944}
+.cart{color:#26365f;background:linear-gradient(145deg,#fff,#f0f4ff);border:1px solid #bfcfff;box-shadow:0 10px 28px #344ca522}
+.cartItem{border-color:#dce3ff}
+.cartItem small{color:#7482a7}
+.empty{color:#8290b2}
+.checkout-details{background:linear-gradient(120deg,#e1fbff,#eeeaff 58%,#ffe9fa);border:1px solid #b9d9ff}
+.checkout-details h3,.form label{color:#344c9a}
+.form input,.form textarea{color:#17264d;background:#fff;border:1px solid #bdceff}
+.form input:focus,.form textarea:focus{outline:2px solid #35cfe6}
+.whatsapp{color:#fff;background:linear-gradient(120deg,#20c982,#078b69);border:1px solid #75e4a9;box-shadow:0 5px 18px #07965d35}
+.footer{color:#fff;background:linear-gradient(105deg,#101d50,#3548a5 52%,#872e9e);border-top:2px solid #69eaff}
+#sort{color:#17264d;background:#fff;border-color:#cbd7ff}
 body::before{
  content:"";position:fixed;inset:-20% 0 0;z-index:8;pointer-events:none;
  background-image:
   radial-gradient(3px 3px at 18px 32px,#fff 98%,transparent),
-  radial-gradient(2px 2px at 88px 118px,#b8eaff 98%,transparent),
-  radial-gradient(4px 4px at 158px 58px,#fff7c7 98%,transparent),
+  radial-gradient(2px 2px at 88px 118px,#9ffaff 98%,transparent),
+  radial-gradient(4px 4px at 158px 58px,#f2a8ff 98%,transparent),
   radial-gradient(2px 2px at 238px 178px,#fff 98%,transparent),
-  radial-gradient(3px 3px at 318px 88px,#ffd9e7 98%,transparent);
- background-size:360px 230px;opacity:.75;animation:vitaSnow 16s linear infinite;
+  radial-gradient(3px 3px at 318px 88px,#ffe66d 98%,transparent);
+ background-size:360px 230px;opacity:.7;animation:vitaSnow 16s linear infinite;
 }
 @keyframes vitaSnow{from{transform:translateY(-30px)}to{transform:translateY(230px)}}
 @media(prefers-reduced-motion:reduce){body::before{animation:none}}
-@media(max-width:700px){.hero-inner>div:first-child::before{font-size:10px}.cart{background:linear-gradient(145deg,#fff,#f1fbff)}}
-
+@media(max-width:700px){.hero-inner>div:first-child::before{font-size:10px}.cart{background:linear-gradient(145deg,#fff,#f0f4ff)}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 </head>

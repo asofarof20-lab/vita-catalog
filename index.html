@@ -533,7 +533,7 @@ let products = [];
 const SUPABASE_URL = "https://btxmlgdmdvmtijmgfhhg.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ0eG1sZ2RtZHZtdGlqbWdmaGhnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQwMzQyNjQsImV4cCI6MjEwOTYxMDI2NH0.eph5UZN-O16ETfMpTmtkeNxgY9tObRbJKgqAyaFotKA";
 const IMAGE_BUCKET = "product-images";
-const LEGACY_IMAGE_BASE = "https://yedkbzasynqitvbavwwd.supabase.co/storage/v1/object/public/product-images/";
+const LEGACY_IMAGE_BASE = "https://btxmlgdmdvmtijmgfhhg.supabase.co/storage/v1/object/public/product-images/";
 
 let stockByCode = new Map(), stockLoaded = false, stockLoadError = false;
 // Use the Supabase REST API directly. The catalog must not go blank if the optional JS CDN is unavailable.
@@ -617,17 +617,20 @@ async function loadProducts(){
       if(batch.length<1000)break;
       from+=1000;
     }
-    const {data:stockRows,error:stockError}=await supabaseClient.from('vita_stock').select('product_code,is_active');
-    if(stockError)throw stockError;
-    const activeCodes=new Set((stockRows||[]).filter(x=>x.is_active!==false).map(x=>String(x.product_code)));
-    products=allProducts.filter(p=>activeCodes.has(String(p.id))).map(p=>{
+    // Keep the catalog visible even if the stock endpoint is temporarily unavailable.
+    // Only hide a product when the database explicitly marks it as stopped.
+    let stockRows=[];
+    const stockResult=await supabaseClient.from('vita_stock').select('product_code,is_active');
+    if(!stockResult.error)stockRows=stockResult.data||[];
+    const stockByCode=new Map(stockRows.map(x=>[String(x.product_code),x]));
+    products=allProducts.filter(p=>stockByCode.get(String(p.id))?.is_active!==false).map(p=>{
       const item={...p};
       let paths = Array.isArray(item.images) ? item.images.filter(Boolean) : [];
       if(!paths.length && item.image_url) paths = [item.image_url];
       item.image_srcs = paths.map(path => {
         const value=String(path);
         if (/^https?:\/\//i.test(value)) return value;
-        return LEGACY_IMAGE_BASE + encodeURIComponent(value);
+        return LEGACY_IMAGE_BASE + value.split('/').map(encodeURIComponent).join('/');
       }).filter(Boolean);
       item.image_src = item.image_srcs[0] || '';
       return item;

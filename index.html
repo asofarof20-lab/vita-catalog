@@ -662,7 +662,7 @@ document.getElementById('sendButton').addEventListener('click',async()=>{
  message+='\nИТОГО: '+money(total);
  if(comment)message+='\n\nКомментарий: '+comment;
  try{
-  const {data,error}=await stockClient.rpc('vita_public_submit_catalog_order',{
+  const {data,error}=await supabaseClient.rpc('vita_public_submit_catalog_order',{
    p_shop_name:shop,p_phone:phone,p_items:payload,p_comment:comment||null,
    p_location:locationText,p_payment_type:paymentType,p_due_date:debtDueDate
   });

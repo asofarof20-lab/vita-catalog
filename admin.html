@@ -3,267 +3,122 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VITA — Редактор</title>
+<meta name="theme-color" content="#f7f5ec">
+<title>VITA — редактор фотографий</title>
 <style>
-:root{color-scheme:light}
-*{box-sizing:border-box}
-body{font:16px Arial,sans-serif;background:#f8f5ed;color:#234734;margin:0;padding:18px}
-main{max-width:700px;margin:auto}
-section,.item{background:#fff;padding:16px;margin:12px 0;border-radius:12px;box-shadow:0 2px 8px #2347340d}
-input,textarea,button{display:block;width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px;font:inherit}
-textarea{min-height:100px;resize:vertical}
-button{background:#24563e;color:#fff;border:0;cursor:pointer}
-button:disabled{opacity:.6;cursor:wait}
-button.secondary{background:#68766d}
-button.danger{background:#9e3434}
-.hidden{display:none!important}
-.photo-list{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.photo-entry{width:130px;padding:8px;border:1px solid #ddd;border-radius:9px}.photo-entry img{width:112px;height:112px;object-fit:contain;background:#f8f5ed;border-radius:6px;margin:0 auto 6px}.photo-entry button{padding:7px;margin:4px 0;font-size:13px}.photo-help{font-size:13px;color:#68766d}
-.item p{overflow-wrap:anywhere}
-#message,#status{overflow-wrap:anywhere}
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;padding:16px;background:#f7f5ec;color:#234734;font:16px/1.45 Arial,sans-serif}
+main{max-width:900px;margin:auto}header,section,.product{background:#fff;border:1px solid #e5e0cf;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 3px 12px #2347340b}
+h1{font-size:25px;margin:0 0 6px}h2{font-size:20px;margin:0 0 12px}.muted{color:#68766d;font-size:13px}
+input,select,button{font:inherit;border-radius:9px;padding:12px;border:1px solid #d7ddcf}input,select{width:100%;background:white;color:#203d2b}
+button{background:#24563e;color:white;border:0;cursor:pointer;font-weight:700}button:disabled{opacity:.55;cursor:wait}
+.search{display:grid;grid-template-columns:1fr auto;gap:8px}.product{display:grid;grid-template-columns:100px 1fr auto;gap:12px;align-items:center;padding:12px}
+.product img{width:100px;height:100px;object-fit:contain;background:#faf9f4;border-radius:9px}.product b{display:block}.product small{color:#68766d}
+.photos{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.photo{width:112px;border:1px solid #e4e0d5;padding:6px;border-radius:9px}.photo img{width:98px;height:98px;object-fit:contain}.photo button{width:100%;padding:7px;font-size:12px;background:#9e3434}
+#status{min-height:22px;color:#24563e;overflow-wrap:anywhere}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1;min-width:140px}
+@media(max-width:520px){body{padding:9px}.product{grid-template-columns:76px 1fr;gap:9px}.product img{width:76px;height:76px}.product button{grid-column:1/-1}.search{grid-template-columns:1fr}.actions{display:grid}.photo{width:96px}.photo img{width:82px;height:82px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 </head>
 <body>
 <main>
-<h2>VITA — Редактор товаров</h2>
-<section id="login">
-<form id="loginForm">
-<input id="email" type="email" autocomplete="username" placeholder="Электронная почта" required>
-<input id="password" type="password" autocomplete="current-password" placeholder="Пароль" required>
-<button id="loginBtn" type="submit">Войти</button>
-</form>
-<p id="message" role="status" aria-live="polite">Запуск редактора...</p>
-</section>
-<div id="app" class="hidden">
-<button id="logout" type="button" class="secondary">Выйти</button>
+<header>
+<h1>VITA — редактор фотографий</h1>
+<div class="muted">Без входа и пароля. Выбери товар, добавь фотографии и нажми «Сохранить».</div>
+<p class="muted">Важно: редактор открыт без пароля. Любой человек, у которого есть эта ссылка, сможет менять фотографии товаров.</p>
+</header>
 <section>
-<h3 id="formTitle">Добавить товар</h3>
-<form id="productForm">
-<label for="name">Название товара *</label>
-<input id="name" maxlength="200" required placeholder="Название товара">
-<label for="variant">Вариант</label>
-<input id="variant" maxlength="200" placeholder="Вариант">
-<label for="price">Цена *</label>
-<input id="price" type="number" min="0" step="0.01" required placeholder="Цена">
-<label for="pack">Упаковка</label>
-<input id="pack" maxlength="200" placeholder="Упаковка">
-<label for="category">Категория</label>
-<input id="category" maxlength="200" placeholder="Категория">
-<label for="note">Описание</label>
-<textarea id="note" maxlength="5000" placeholder="Описание"></textarea>
-<label for="photo">Фотографии (можно выбрать несколько; JPEG, PNG или WebP; до 5 МБ каждая)</label>
-<input id="photo" type="file" accept="image/jpeg,image/png,image/webp" multiple>
-<p class="photo-help">При редактировании старые фото сохраняются. Удали ненужные кнопкой под фото.</p>
-<div id="formPhotos" class="photo-list"></div>
-<button id="save" type="submit">Сохранить товар</button>
-<button id="cancel" type="button" class="secondary">Отменить редактирование</button>
-</form>
+<h2>Найти товар</h2>
+<div class="search"><input id="search" type="search" placeholder="Название или код товара"><button id="refresh" type="button">Обновить</button></div>
+<p id="count" class="muted">Загрузка списка товаров…</p>
+<div id="products"></div>
+</section>
+<section id="editor" hidden>
+<h2 id="selectedName">Фотографии товара</h2>
+<p id="selectedCode" class="muted"></p>
+<div id="photos" class="photos"></div>
+<label for="mode">Как добавить новые фотографии</label>
+<select id="mode"><option value="append">Добавить к существующим</option><option value="replace">Заменить все существующие</option></select>
+<p><input id="files" type="file" accept="image/jpeg,image/png,image/webp" multiple></p>
+<p class="muted">JPEG, PNG или WebP. До 5 МБ на каждую фотографию. Можно выбрать несколько фото сразу.</p>
+<div class="actions"><button id="save" type="button">Сохранить фотографии</button><button id="close" type="button" style="background:#68766d">Закрыть</button></div>
 <p id="status" role="status" aria-live="polite"></p>
 </section>
-<h3>Товары</h3>
-<button id="refresh" type="button">Обновить список</button>
-<div id="products" aria-live="polite"></div>
-</div>
 </main>
 <script>
-(function(){
+(()=>{
 "use strict";
-const $ = id => document.getElementById(id);
-const say = (id, text) => { $(id).textContent = text; };
-const URL_DB = "https://dygnggmtxscyxgsjxukl.supabase.co";
-const KEY = "sb_publishable_uVgCFwuSnrlFHHiPAfftkg_7X6BVUp";
-const BUCKET = "product-images";
-const MAX_FILE_SIZE = 5 * 1024 * 1024;
-let db, items = [], editing = null, saving = false, keptImages = [];
-
-function show(session){
-  $("login").classList.toggle("hidden", !!session);
-  $("app").classList.toggle("hidden", !session);
-  if(session) load();
+const $=id=>document.getElementById(id);
+const URL_DB="https://dygnggmtxscyxgsjxukl.supabase.co";
+const KEY="sb_publishable_uVgCFwuSnrlFHHiPAfftkg_7X6BVUp";
+const BUCKET="product-images",OLD_BASE="https://yedkbzasynqitvbavwwd.supabase.co/storage/v1/object/public/product-images/",NEW_BASE=URL_DB+"/storage/v1/object/public/product-images/";
+const db=window.supabase.createClient(URL_DB,KEY);
+let products=[],selected=null,kept=[];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const photoUrl=p=>/^https?:\/\//i.test(p)?p:NEW_BASE+encodeURIComponent(p);
+function draw(){
+ const q=$("search").value.trim().toLowerCase();
+ const list=products.filter(p=>(String(p.name||"")+" "+String(p.id||"")).toLowerCase().includes(q));
+ $("count").textContent="Найдено: "+list.length+" из "+products.length+" товаров";
+ $("products").replaceChildren();
+ for(const p of list){
+  const card=document.createElement("div");card.className="product";
+  const img=document.createElement("img");img.alt="Фото товара";const paths=Array.isArray(p.images)&&p.images.length?p.images:(p.image_url?[p.image_url]:[]);
+  if(paths[0]){img.src=photoUrl(paths[0]);img.onerror=()=>{img.onerror=null;if(!/^https?:\/\//i.test(paths[0]))img.src=OLD_BASE+encodeURIComponent(paths[0]);};}
+  else img.alt="Нет фото";
+  const info=document.createElement("div"),name=document.createElement("b"),meta=document.createElement("small");
+  name.textContent=p.name||"Без названия";meta.textContent="Код: "+p.id+" · фото: "+paths.length;info.append(name,meta);
+  const btn=document.createElement("button");btn.type="button";btn.textContent="Выбрать";btn.onclick=()=>openEditor(p);
+  card.append(img,info,btn);$("products").append(card);
+ }
 }
-
-async function login(event){
-  event.preventDefault();
-  const email = $("email").value.trim();
-  const password = $("password").value;
-  if(!email || !password){ say("message", "Введи электронную почту и пароль."); return; }
-  $("loginBtn").disabled = true;
-  say("message", "Выполняется вход...");
-  try{
-    const {data, error} = await db.auth.signInWithPassword({email, password});
-    if(error) throw error;
-    show(data.session);
-    say("message", "");
-  }catch(e){
-    say("message", "Ошибка входа: " + (e.message || "Неизвестная ошибка"));
-  }finally{ $("loginBtn").disabled = false; }
-}
-
 async function load(){
-  $("refresh").disabled = true;
-  $("products").textContent = "Загрузка товаров...";
-  try{
-    const {data, error} = await db.from("products").select("*").order("name");
-    if(error) throw error;
-    items = data || [];
-    $("products").replaceChildren();
-    if(!items.length){ say("products", "Товаров нет."); return; }
-
-    for(const p of items){
-      const card = document.createElement("div"); card.className = "item";
-      const title = document.createElement("b"); title.textContent = p.name || "Без названия";
-      const info = document.createElement("p"); info.textContent = "Цена: " + (p.price ?? "—");
-      card.append(title, info);
-      if(p.variant){ const el = document.createElement("p"); el.textContent = "Вариант: " + p.variant; card.append(el); }
-      if(p.category){ const el = document.createElement("p"); el.textContent = "Категория: " + p.category; card.append(el); }
-      const paths = Array.isArray(p.images) && p.images.length ? p.images : (p.image_url ? [p.image_url] : []);
-      for(const path of paths){
-        const img = document.createElement("img"); img.alt = "Фото: " + (p.name || "товара"); img.loading = "lazy"; card.append(img);
-        try{ const {data,error} = await db.storage.from(BUCKET).createSignedUrl(path,3600); if(!error && data?.signedUrl) img.src=data.signedUrl; else img.src="https://yedkbzasynqitvbavwwd.supabase.co/storage/v1/object/public/product-images/"+encodeURIComponent(path); }
-        catch(_){ img.src="https://yedkbzasynqitvbavwwd.supabase.co/storage/v1/object/public/product-images/"+encodeURIComponent(path); }
-      }
-      const edit = document.createElement("button");
-      edit.type = "button"; edit.textContent = "Изменить"; edit.onclick = () => editItem(p);
-      const del = document.createElement("button");
-      del.type = "button"; del.className = "danger"; del.textContent = "Удалить"; del.onclick = () => removeItem(p);
-      card.append(edit, del); $("products").append(card);
-    }
-  }catch(e){
-    $("products").textContent = "Ошибка загрузки: " + (e.message || "Неизвестная ошибка");
-  }finally{ $("refresh").disabled = false; }
+ $("refresh").disabled=true;$("count").textContent="Загружаем товары…";
+ try{const {data,error}=await db.from("products").select("id,name,images,image_url").order("name");if(error)throw error;products=data||[];draw();}
+ catch(e){$("count").textContent="Ошибка загрузки: "+(e.message||e);}
+ finally{$("refresh").disabled=false;}
 }
-
-function editItem(p){
-  editing = p.id;
-  ["name","variant","price","pack","category","note"].forEach(k => { $(k).value = p[k] ?? ""; });
-  $("photo").value = "";
-  keptImages = Array.isArray(p.images) && p.images.length ? [...p.images] : (p.image_url ? [p.image_url] : []);
-  renderFormPhotos();
-  $("formTitle").textContent = "Изменить товар";
-  say("status", "Редактирование товара. Если новое фото не выбрано, старое фото сохранится.");
-  $("name").focus();
-  window.scrollTo({top:0, behavior:"smooth"});
+function openEditor(p){
+ selected=p;kept=Array.isArray(p.images)&&p.images.length?[...p.images]:(p.image_url?[p.image_url]:[]);
+ $("selectedName").textContent=p.name||"Товар";$("selectedCode").textContent="Код: "+p.id;
+ $("files").value="";$("mode").value="append";$("status").textContent="";$("editor").hidden=false;drawPhotos();$("editor").scrollIntoView({behavior:"smooth"});
 }
-
-async function renderFormPhotos(){
-  const host=$("formPhotos"); if(!host)return; host.replaceChildren();
-  for(const path of keptImages){
-    const box=document.createElement("div"); box.className="photo-entry";
-    const img=document.createElement("img"); img.alt="Фото товара";
-    try{const {data,error}=await db.storage.from(BUCKET).createSignedUrl(path,3600); if(!error&&data?.signedUrl)img.src=data.signedUrl; else img.src="https://yedkbzasynqitvbavwwd.supabase.co/storage/v1/object/public/product-images/"+encodeURIComponent(path);}catch(_){img.src="https://yedkbzasynqitvbavwwd.supabase.co/storage/v1/object/public/product-images/"+encodeURIComponent(path);}
-    const del=document.createElement("button"); del.type="button"; del.className="danger"; del.textContent="Убрать фото";
-    del.onclick=()=>{keptImages=keptImages.filter(x=>x!==path);renderFormPhotos();};
-    box.append(img,del); host.append(box);
-  }
+function drawPhotos(){
+ $("photos").replaceChildren();
+ kept.forEach((path,i)=>{
+  const box=document.createElement("div");box.className="photo";
+  const img=document.createElement("img");img.alt="Фото товара";img.src=photoUrl(path);
+  img.onerror=()=>{img.onerror=null;if(!/^https?:\/\//i.test(path))img.src=OLD_BASE+encodeURIComponent(path);};
+  const del=document.createElement("button");del.type="button";del.textContent="Убрать";del.onclick=()=>{kept.splice(i,1);drawPhotos();};
+  box.append(img,del);$("photos").append(box);
+ });
+ if(!kept.length)$("photos").textContent="Фотографий пока нет.";
 }
-
-function clearForm(){
-  editing = null;
-  keptImages = [];
-  $("productForm").reset();
-  renderFormPhotos();
-  $("formTitle").textContent = "Добавить товар";
-  say("status", "");
-}
-
-async function save(event){
-  event.preventDefault();
-  if(saving) return;
-  const name = $("name").value.trim();
-  const rawPrice = $("price").value.trim();
-  const price = Number(rawPrice);
-  if(!name){ say("status", "Укажи название товара."); $("name").focus(); return; }
-  if(rawPrice === "" || !Number.isFinite(price) || price < 0){
-    say("status", "Укажи правильную цену — число не меньше нуля."); $("price").focus(); return;
-  }
-  const row = {
-    name, price,
-    variant: $("variant").value.trim() || null,
-    pack: $("pack").value.trim() || null,
-    category: $("category").value.trim() || null,
-    note: $("note").value.trim() || null
-  };
-  const files = Array.from($("photo").files || []);
+async function save(){
+ if(!selected)return;
+ const files=Array.from($("files").files||[]);
+ if(!files.length&&!kept.length){$("status").textContent="Выбери фотографии.";return;}
+ for(const f of files){if(f.size>5*1024*1024){$("status").textContent="Файл "+f.name+" больше 5 МБ.";return;}if(!["image/jpeg","image/png","image/webp"].includes(f.type)){$("status").textContent="Неподдерживаемый формат: "+f.name;return;}}
+ $("save").disabled=true;$("status").textContent="Загружаем фотографии…";
+ try{
+  const uploaded=[];
   for(const file of files){
-    if(file.size > MAX_FILE_SIZE){ say("status", "Фото «"+file.name+"» больше 5 МБ."); return; }
-    if(!["image/jpeg","image/png","image/webp"].includes(file.type)){ say("status", "Неверный формат фото: "+file.name); return; }
+   const ext=file.type==="image/jpeg"?"jpg":file.type==="image/png"?"png":"webp";
+   const path=crypto.randomUUID()+"."+ext;
+   const {data,error}=await db.storage.from(BUCKET).upload(path,file,{contentType:file.type,upsert:false});
+   if(error)throw error;uploaded.push(data.path);
   }
-  saving = true; $("save").disabled = true; $("cancel").disabled = true;
-  say("status", "Сохранение товара...");
-  try{
-    const uploaded=[];
-    for(const file of files){
-      const ext=file.type==="image/jpeg"?"jpg":file.type==="image/png"?"png":"webp";
-      if(!window.crypto || typeof window.crypto.randomUUID!=="function") throw new Error("Открой страницу через HTTPS для загрузки фото.");
-      const path=window.crypto.randomUUID()+"."+ext;
-      const {data:uploadData,error:uploadError}=await db.storage.from(BUCKET).upload(path,file,{contentType:file.type,upsert:false});
-      if(uploadError) throw uploadError;
-      uploaded.push(uploadData.path);
-    }
-    row.images = [...keptImages, ...uploaded];
-    row.image_url = row.images[0] || null;
-    // The products.id column is TEXT and has no database default.
-    // Keep existing IDs unchanged when editing; generate a unique text ID for new products.
-    if(editing === null){
-      if(!window.crypto || typeof window.crypto.randomUUID !== "function"){
-        throw new Error("Не удалось автоматически создать код товара. Открой админ-панель через HTTPS.");
-      }
-      row.id = window.crypto.randomUUID();
-    }
-    const result = editing !== null
-      ? await db.from("products").update(row).eq("id", editing).select("id")
-      : await db.from("products").insert(row).select("id");
-    if(result.error) throw result.error;
-    if(!result.data || result.data.length === 0){
-      throw new Error("Изменение не подтверждено. Проверь права доступа RLS в Supabase.");
-    }
-    clearForm();
-    say("status", "Товар успешно сохранён.");
-    await load();
-  }catch(e){
-    say("status", "Ошибка: " + (e.message || "Неизвестная ошибка"));
-  }finally{ saving = false; $("save").disabled = false; $("cancel").disabled = false; }
+  const next=($("mode").value==="replace"?[]:kept).concat(uploaded);
+  const {data,error}=await db.from("products").update({images:next,image_url:next[0]||null}).eq("id",selected.id).select("id");
+  if(error)throw error;if(!data||!data.length)throw new Error("Сервер не подтвердил сохранение. Обнови страницу и попробуй ещё раз.");
+  selected.images=next;selected.image_url=next[0]||null;
+  $("files").value="";kept=[...next];drawPhotos();$("status").textContent="Готово. Фотографии сохранены.";
+  await load();
+ }catch(e){$("status").textContent="Ошибка: "+(e.message||e);}
+ finally{$("save").disabled=false;}
 }
-
-async function removeItem(p){
-  if(!confirm("Удалить товар «" + (p.name || "Без названия") + "»?")) return;
-  try{
-    const {data, error} = await db.from("products").delete().eq("id", p.id).select("id");
-    if(error) throw error;
-    if(!data || data.length === 0) throw new Error("Товар не удалён. Проверь права доступа RLS в Supabase.");
-    if(editing === p.id) clearForm();
-    say("status", "Товар удалён.");
-    await load();
-  }catch(e){ alert("Ошибка удаления: " + (e.message || "Неизвестная ошибка")); }
-}
-
-async function start(){
-  if(!window.supabase){
-    say("message", "Ошибка: библиотека Supabase не загрузилась. Проверь подключение к интернету.");
-    return;
-  }
-  try{
-    db = window.supabase.createClient(URL_DB, KEY);
-    $("loginForm").addEventListener("submit", login);
-    $("logout").addEventListener("click", async () => {
-      try{
-        const {error} = await db.auth.signOut();
-        if(error) throw error;
-        clearForm(); show(null); say("message", "Ты вышел из аккаунта.");
-      }catch(e){ say("status", "Ошибка выхода: " + (e.message || "Неизвестная ошибка")); }
-    });
-    $("productForm").addEventListener("submit", save);
-    $("photo").addEventListener("change",()=>{const count=$("photo").files.length;say("status",count?"Выбрано новых фото: "+count:"");});
-    $("cancel").addEventListener("click", clearForm);
-    $("refresh").addEventListener("click", load);
-    const {data, error} = await db.auth.getSession();
-    if(error) throw error;
-    show(data.session);
-    if(!data.session) say("message", "Введи почту и пароль.");
-  }catch(e){ say("message", "Ошибка запуска: " + (e.message || "Неизвестная ошибка")); }
-}
-if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
-else start();
+$("search").addEventListener("input",draw);$("refresh").addEventListener("click",load);$("save").addEventListener("click",save);
+$("close").addEventListener("click",()=>{$("editor").hidden=true;selected=null;});
+load();
 })();
 </script>
 </body>

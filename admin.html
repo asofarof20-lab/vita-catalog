@@ -36,6 +36,7 @@ button{background:#24563e;color:white;border:0;cursor:pointer;font-weight:700}bu
 <h2 id="selectedName">Карточка товара</h2>
 <p id="selectedCode" class="muted"></p>
 <div class="formgrid">
+<label>Код товара<input id="f_id" type="text" autocomplete="off"></label>
 <label>Название<input id="f_name" type="text"></label>
 <label>Цена<input id="f_price" type="number" min="0" step="0.01"></label>
 <label>Остаток<input id="f_stock" type="number" min="0" step="1"></label>
@@ -89,7 +90,7 @@ async function load(){
 function openEditor(p){
  selected=p;isNew=false;kept=Array.isArray(p.images)&&p.images.length?[...p.images]:(p.image_url?[p.image_url]:[]);
  $("selectedName").textContent=p.name||"Товар";$("selectedCode").textContent="Код: "+p.id;
- $("f_name").value=p.name||"";$("f_price").value=p.price??0;$("f_stock").value=p.stock??0;
+ $("f_id").value=p.id||"";$("f_id").disabled=true;$("f_name").value=p.name||"";$("f_price").value=p.price??0;$("f_stock").value=p.stock??0;
  $("f_category").value=p.category||"";$("f_variant").value=p.variant||"";$("f_pack").value=p.pack||"";$("f_note").value=p.note||"";
  $("delete").hidden=false;
  $("files").value="";$("mode").value="append";$("status").textContent="";$("editor").hidden=false;drawPhotos();$("editor").scrollIntoView({behavior:"smooth"});
@@ -108,7 +109,7 @@ function drawPhotos(){
 function addProduct(){
  selected={id:"",name:"",price:0,stock:0,category:"",variant:"",pack:"",note:"",images:[],image_url:null};isNew=true;kept=[];
  $("selectedName").textContent="Новый товар";$("selectedCode").textContent="Код будет создан автоматически";
- $("f_name").value="";$("f_price").value="0";$("f_stock").value="0";$("f_category").value="";$("f_variant").value="";$("f_pack").value="";$("f_note").value="";
+ $("f_id").value="VITA-"+Date.now();$("f_id").disabled=false;$("f_name").value="";$("f_price").value="0";$("f_stock").value="0";$("f_category").value="";$("f_variant").value="";$("f_pack").value="";$("f_note").value="";
  $("files").value="";$("mode").value="append";$("status").textContent="";$("delete").hidden=true;$("editor").hidden=false;drawPhotos();$("editor").scrollIntoView({behavior:"smooth"});
 }
 async function save(){
@@ -129,7 +130,7 @@ async function save(){
    if(error)throw error;uploaded.push(data.path);
   }
   const next=($("mode").value==="replace"?[]:kept).concat(uploaded);
-  const values={name,price,stock,category:$("f_category").value.trim()||null,variant:$("f_variant").value.trim()||null,pack:$("f_pack").value.trim()||null,note:$("f_note").value.trim()||null,images:next,image_url:next[0]||null,updated_at:new Date().toISOString()};
+  const values={...(isNew?{id:$("f_id").value.trim()||("VITA-"+Date.now())}:{}),name,price,stock,category:$("f_category").value.trim()||null,variant:$("f_variant").value.trim()||null,pack:$("f_pack").value.trim()||null,note:$("f_note").value.trim()||null,images:next,image_url:next[0]||null,updated_at:new Date().toISOString()};
   let query=isNew?db.from("products").insert(values).select("id"):db.from("products").update(values).eq("id",selected.id).select("id");
   const {data,error}=await query;
   if(error)throw error;if(!data||!data.length)throw new Error("Сервер не подтвердил сохранение.");

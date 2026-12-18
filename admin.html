@@ -60,7 +60,7 @@ button{background:#24563e;color:white;border:0;cursor:pointer;font-weight:700}bu
 const $=id=>document.getElementById(id);
 const URL_DB="https://dygnggmtxscyxgsjxukl.supabase.co";
 const KEY="sb_publishable_uVgCFwuSnrlFHHiPAfftkg_7X6BVUp";
-const BUCKET="product-images",OLD_BASE="https://yedkbzasynqitvbavwwd.supabase.co/storage/v1/object/public/product-images/",NEW_BASE=URL_DB+"/storage/v1/object/public/product-images/";
+const BUCKET="product-images",OLD_BASE="https://yedkbzasynqitvbavwwd.supabase.co/storage/v1/object/public/product-images/";
 const db=window.supabase.createClient(URL_DB,KEY);
 let products=[],selected=null,kept=[],isNew=false;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

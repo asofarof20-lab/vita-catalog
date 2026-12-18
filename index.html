@@ -537,7 +537,7 @@ const LEGACY_IMAGE_BASE = "https://yedkbzasynqitvbavwwd.supabase.co/storage/v1/o
 
 let stockByCode = new Map(), stockLoaded = false, stockLoadError = false;
 // Use the Supabase REST API directly. The catalog must not go blank if the optional JS CDN is unavailable.
-const supabaseHeaders={apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY,'Content-Type':'application/json'};
+const supabaseHeaders={apikey:SUPABASE_ANON_KEY,'Content-Type':'application/json'};
 const supabaseClient={
   from(table){
     const state={select:'*',orders:[],start:0,end:999};

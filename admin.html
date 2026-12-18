@@ -100,7 +100,7 @@ function drawPhotos(){
  kept.forEach((path,i)=>{
   const box=document.createElement("div");box.className="photo";
   const img=document.createElement("img");img.alt="Фото товара";img.src=photoUrl(path);
-  img.onerror=()=>{img.onerror=null;if(!/^https?:\/\//i.test(path))img.src=NEW_BASE+encodeURIComponent(path);};
+  img.onerror=()=>{img.onerror=null;img.alt="Фото недоступно";};
   const del=document.createElement("button");del.type="button";del.textContent="Убрать";del.onclick=()=>{kept.splice(i,1);drawPhotos();};
   box.append(img,del);$("photos").append(box);
  });

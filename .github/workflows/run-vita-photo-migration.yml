@@ -1,0 +1,15 @@
+name: Run VITA photo migration
+on:
+  push:
+    paths:
+      - ".github/workflows/run-vita-photo-migration.yml"
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call migration endpoint and print exact result
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --silent --show-error -X POST "https://dygnggmtxscyxgsjxukl.supabase.co/functions/v1/migrate-vita-images" -o result.json -w "HTTP_STATUS=%{http_code}\n"
+          cat result.json

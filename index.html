@@ -604,10 +604,6 @@ updateDebtDueVisibility();
 const money=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(n)+' с.';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function loadProducts(){
-  // Copy legacy product photos into the active catalog storage before rendering.
-  try {
-    await fetch(SUPABASE_URL+'/functions/v1/migrate-vita-images', {method:'POST', headers:supabaseHeaders});
-  } catch(e) { console.warn('Photo migration will retry on next catalog load:', e); }
   const results=document.getElementById('results');
   const container=document.getElementById('products');
   results.textContent='Загружаем товары из базы данных…';

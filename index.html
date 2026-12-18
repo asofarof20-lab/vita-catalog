@@ -589,22 +589,18 @@ async function loadProducts(){
       if(batch.length<1000)break;
       from+=1000;
     }
-    products=await Promise.all(allProducts.map(async p=>{
+    products=allProducts.map(p=>{
       const item={...p};
       let paths = Array.isArray(item.images) ? item.images.filter(Boolean) : [];
       if(!paths.length && item.image_url) paths = [item.image_url];
-      item.image_srcs = await Promise.all(paths.map(async path => {
-        if (/^https?:\/\//i.test(String(path))) return String(path);
-        try {
-          const {data:signed,error} = await supabaseClient.storage.from(IMAGE_BUCKET).createSignedUrl(path,3600);
-          if (!error && signed?.signedUrl) return signed.signedUrl;
-        } catch (_) {}
-        return LEGACY_IMAGE_BASE + encodeURIComponent(String(path));
-      }));
-      item.image_srcs = item.image_srcs.filter(Boolean);
+      item.image_srcs = paths.map(path => {
+        const value=String(path);
+        if (/^https?:\/\//i.test(value)) return value;
+        return LEGACY_IMAGE_BASE + encodeURIComponent(value);
+      }).filter(Boolean);
       item.image_src = item.image_srcs[0] || '';
       return item;
-    }));
+    });
     render();
     if(!products.length) container.innerHTML='<p class="empty">В базе пока нет товаров.</p>';
   }catch(error){

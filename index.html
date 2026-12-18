@@ -617,7 +617,10 @@ async function loadProducts(){
       if(batch.length<1000)break;
       from+=1000;
     }
-    products=allProducts.map(p=>{
+    const {data:stockRows,error:stockError}=await supabaseClient.from('vita_stock').select('product_code,is_active');
+    if(stockError)throw stockError;
+    const activeCodes=new Set((stockRows||[]).filter(x=>x.is_active!==false).map(x=>String(x.product_code)));
+    products=allProducts.filter(p=>activeCodes.has(String(p.id))).map(p=>{
       const item={...p};
       let paths = Array.isArray(item.images) ? item.images.filter(Boolean) : [];
       if(!paths.length && item.image_url) paths = [item.image_url];

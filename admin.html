@@ -119,8 +119,8 @@ async function load(){
       const paths = Array.isArray(p.images) && p.images.length ? p.images : (p.image_url ? [p.image_url] : []);
       for(const path of paths){
         const img = document.createElement("img"); img.alt = "Фото: " + (p.name || "товара"); img.loading = "lazy"; card.append(img);
-        try{ const {data,error} = await db.storage.from(BUCKET).createSignedUrl(path,3600); if(!error && data?.signedUrl) img.src=data.signedUrl; else img.alt="Не удалось загрузить фото"; }
-        catch(_){ img.alt="Не удалось загрузить фото"; }
+        try{ const {data,error} = await db.storage.from(BUCKET).createSignedUrl(path,3600); if(!error && data?.signedUrl) img.src=data.signedUrl; else img.src="https://yedkbzasynqitvbavwwd.supabase.co/storage/v1/object/public/product-images/"+encodeURIComponent(path); }
+        catch(_){ img.src="https://yedkbzasynqitvbavwwd.supabase.co/storage/v1/object/public/product-images/"+encodeURIComponent(path); }
       }
       const edit = document.createElement("button");
       edit.type = "button"; edit.textContent = "Изменить"; edit.onclick = () => editItem(p);
@@ -150,7 +150,7 @@ async function renderFormPhotos(){
   for(const path of keptImages){
     const box=document.createElement("div"); box.className="photo-entry";
     const img=document.createElement("img"); img.alt="Фото товара";
-    try{const {data,error}=await db.storage.from(BUCKET).createSignedUrl(path,3600); if(!error&&data?.signedUrl)img.src=data.signedUrl;}catch(_){}
+    try{const {data,error}=await db.storage.from(BUCKET).createSignedUrl(path,3600); if(!error&&data?.signedUrl)img.src=data.signedUrl; else img.src="https://yedkbzasynqitvbavwwd.supabase.co/storage/v1/object/public/product-images/"+encodeURIComponent(path);}catch(_){img.src="https://yedkbzasynqitvbavwwd.supabase.co/storage/v1/object/public/product-images/"+encodeURIComponent(path);}
     const del=document.createElement("button"); del.type="button"; del.className="danger"; del.textContent="Убрать фото";
     del.onclick=()=>{keptImages=keptImages.filter(x=>x!==path);renderFormPhotos();};
     box.append(img,del); host.append(box);

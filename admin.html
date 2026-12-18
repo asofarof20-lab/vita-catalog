@@ -73,7 +73,7 @@ function draw(){
  for(const p of list){
   const card=document.createElement("div");card.className="product";
   const img=document.createElement("img");img.alt="Фото товара";const paths=Array.isArray(p.images)&&p.images.length?p.images:(p.image_url?[p.image_url]:[]);
-  if(paths[0]){img.src=photoUrl(paths[0]);img.onerror=()=>{img.onerror=null;if(!/^https?:\/\//i.test(paths[0]))img.src=OLD_BASE+encodeURIComponent(paths[0]);};}
+  if(paths[0]){img.src=photoUrl(paths[0]);img.onerror=()=>{img.onerror=null;if(!/^https?:\/\//i.test(paths[0]))img.src=NEW_BASE+encodeURIComponent(paths[0]);};}
   else img.alt="Нет фото";
   const info=document.createElement("div"),name=document.createElement("b"),meta=document.createElement("small");
   name.textContent=p.name||"Без названия";meta.textContent="Код: "+p.id+" · фото: "+paths.length;info.append(name,meta);
@@ -100,7 +100,7 @@ function drawPhotos(){
  kept.forEach((path,i)=>{
   const box=document.createElement("div");box.className="photo";
   const img=document.createElement("img");img.alt="Фото товара";img.src=photoUrl(path);
-  img.onerror=()=>{img.onerror=null;if(!/^https?:\/\//i.test(path))img.src=OLD_BASE+encodeURIComponent(path);};
+  img.onerror=()=>{img.onerror=null;if(!/^https?:\/\//i.test(path))img.src=NEW_BASE+encodeURIComponent(path);};
   const del=document.createElement("button");del.type="button";del.textContent="Убрать";del.onclick=()=>{kept.splice(i,1);drawPhotos();};
   box.append(img,del);$("photos").append(box);
  });

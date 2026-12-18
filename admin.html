@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f5ec">
-<title>VITA — редактор фотографий</title>
+<title>VITA — редактор каталога</title>
 <style>
 :root{color-scheme:light}*{box-sizing:border-box}body{margin:0;padding:16px;background:#f7f5ec;color:#234734;font:16px/1.45 Arial,sans-serif}
 main{max-width:900px;margin:auto}header,section,.product{background:#fff;border:1px solid #e5e0cf;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 3px 12px #2347340b}
-h1{font-size:25px;margin:0 0 6px}h2{font-size:20px;margin:0 0 12px}.muted{color:#68766d;font-size:13px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.formgrid label{font-size:13px;color:#68766d}.formgrid input{display:block;margin-top:4px}textarea{font:inherit}@media(max-width:520px){.formgrid{grid-template-columns:1fr}}\nh1{font-size:25px;margin:0 0 6px}h2{font-size:20px;margin:0 0 12px}.muted{color:#68766d;font-size:13px}
 input,select,button{font:inherit;border-radius:9px;padding:12px;border:1px solid #d7ddcf}input,select{width:100%;background:white;color:#203d2b}
 button{background:#24563e;color:white;border:0;cursor:pointer;font-weight:700}button:disabled{opacity:.55;cursor:wait}
 .search{display:grid;grid-template-columns:1fr auto;gap:8px}.product{display:grid;grid-template-columns:100px 1fr auto;gap:12px;align-items:center;padding:12px}
@@ -22,25 +22,34 @@ button{background:#24563e;color:white;border:0;cursor:pointer;font-weight:700}bu
 <body>
 <main>
 <header>
-<h1>VITA — редактор фотографий</h1>
-<div class="muted">Без входа и пароля. Выбери товар, добавь фотографии и нажми «Сохранить».</div>
-<p class="muted">Важно: редактор открыт без пароля. Любой человек, у которого есть эта ссылка, сможет менять фотографии товаров.</p>
+<h1>VITA — редактор каталога</h1>
+<div class="muted">Без пароля. Можно менять название, цену, остаток, категорию, описание и фотографии товаров.</div>
+<p class="muted">Редактор открыт всем по ссылке: любой посетитель сможет изменять и удалять товары.</p>
 </header>
 <section>
 <h2>Найти товар</h2>
-<div class="search"><input id="search" type="search" placeholder="Название или код товара"><button id="refresh" type="button">Обновить</button></div>
+<div class="search"><input id="search" type="search" placeholder="Название или код товара"><button id="refresh" type="button">Обновить</button></div><p><button id="add" type="button">＋ Добавить товар</button></p>
 <p id="count" class="muted">Загрузка списка товаров…</p>
 <div id="products"></div>
 </section>
 <section id="editor" hidden>
-<h2 id="selectedName">Фотографии товара</h2>
+<h2 id="selectedName">Карточка товара</h2>
 <p id="selectedCode" class="muted"></p>
+<div class="formgrid">
+<label>Название<input id="f_name" type="text"></label>
+<label>Цена<input id="f_price" type="number" min="0" step="0.01"></label>
+<label>Остаток<input id="f_stock" type="number" min="0" step="1"></label>
+<label>Категория<input id="f_category" type="text"></label>
+<label>Вариант / цвет<input id="f_variant" type="text"></label>
+<label>Упаковка<input id="f_pack" type="text"></label>
+<label style="grid-column:1/-1">Описание / примечание<textarea id="f_note" rows="3" style="width:100%;padding:12px;border:1px solid #d7ddcf;border-radius:9px"></textarea></label>
+</div>
 <div id="photos" class="photos"></div>
 <label for="mode">Как добавить новые фотографии</label>
 <select id="mode"><option value="append">Добавить к существующим</option><option value="replace">Заменить все существующие</option></select>
 <p><input id="files" type="file" accept="image/jpeg,image/png,image/webp" multiple></p>
 <p class="muted">JPEG, PNG или WebP. До 5 МБ на каждую фотографию. Можно выбрать несколько фото сразу.</p>
-<div class="actions"><button id="save" type="button">Сохранить фотографии</button><button id="close" type="button" style="background:#68766d">Закрыть</button></div>
+<div class="actions"><button id="save" type="button">Сохранить товар</button><button id="delete" type="button" style="background:#9e3434">Удалить товар</button><button id="close" type="button" style="background:#68766d">Закрыть</button></div>
 <p id="status" role="status" aria-live="polite"></p>
 </section>
 </main>
@@ -52,7 +61,7 @@ const URL_DB="https://dygnggmtxscyxgsjxukl.supabase.co";
 const KEY="sb_publishable_uVgCFwuSnrlFHHiPAfftkg_7X6BVUp";
 const BUCKET="product-images",OLD_BASE="https://yedkbzasynqitvbavwwd.supabase.co/storage/v1/object/public/product-images/",NEW_BASE=URL_DB+"/storage/v1/object/public/product-images/";
 const db=window.supabase.createClient(URL_DB,KEY);
-let products=[],selected=null,kept=[];
+let products=[],selected=null,kept=[],isNew=false;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const photoUrl=p=>/^https?:\/\//i.test(p)?p:NEW_BASE+encodeURIComponent(p);
 function draw(){
@@ -73,13 +82,16 @@ function draw(){
 }
 async function load(){
  $("refresh").disabled=true;$("count").textContent="Загружаем товары…";
- try{const {data,error}=await db.from("products").select("id,name,images,image_url").order("name");if(error)throw error;products=data||[];draw();}
+ try{const {data,error}=await db.from("products").select("id,name,price,stock,category,variant,pack,note,images,image_url").order("name");if(error)throw error;products=data||[];draw();}
  catch(e){$("count").textContent="Ошибка загрузки: "+(e.message||e);}
  finally{$("refresh").disabled=false;}
 }
 function openEditor(p){
- selected=p;kept=Array.isArray(p.images)&&p.images.length?[...p.images]:(p.image_url?[p.image_url]:[]);
+ selected=p;isNew=false;kept=Array.isArray(p.images)&&p.images.length?[...p.images]:(p.image_url?[p.image_url]:[]);
  $("selectedName").textContent=p.name||"Товар";$("selectedCode").textContent="Код: "+p.id;
+ $("f_name").value=p.name||"";$("f_price").value=p.price??0;$("f_stock").value=p.stock??0;
+ $("f_category").value=p.category||"";$("f_variant").value=p.variant||"";$("f_pack").value=p.pack||"";$("f_note").value=p.note||"";
+ $("delete").hidden=false;
  $("files").value="";$("mode").value="append";$("status").textContent="";$("editor").hidden=false;drawPhotos();$("editor").scrollIntoView({behavior:"smooth"});
 }
 function drawPhotos(){
@@ -93,10 +105,19 @@ function drawPhotos(){
  });
  if(!kept.length)$("photos").textContent="Фотографий пока нет.";
 }
+function addProduct(){
+ selected={id:"",name:"",price:0,stock:0,category:"",variant:"",pack:"",note:"",images:[],image_url:null};isNew=true;kept=[];
+ $("selectedName").textContent="Новый товар";$("selectedCode").textContent="Код будет создан автоматически";
+ $("f_name").value="";$("f_price").value="0";$("f_stock").value="0";$("f_category").value="";$("f_variant").value="";$("f_pack").value="";$("f_note").value="";
+ $("files").value="";$("mode").value="append";$("status").textContent="";$("delete").hidden=true;$("editor").hidden=false;drawPhotos();$("editor").scrollIntoView({behavior:"smooth"});
+}
 async function save(){
  if(!selected)return;
  const files=Array.from($("files").files||[]);
- if(!files.length&&!kept.length){$("status").textContent="Выбери фотографии.";return;}
+ const name=$("f_name").value.trim(),price=Number($("f_price").value),stock=Number($("f_stock").value);
+ if(!name){$("status").textContent="Укажи название товара.";return;}
+ if(!Number.isFinite(price)||price<0||!Number.isInteger(stock)||stock<0){$("status").textContent="Проверь цену и остаток.";return;}
+ if(!files.length&&!kept.length&&!isNew){$("status").textContent="Выбери фотографии или оставь существующие.";return;}
  for(const f of files){if(f.size>5*1024*1024){$("status").textContent="Файл "+f.name+" больше 5 МБ.";return;}if(!["image/jpeg","image/png","image/webp"].includes(f.type)){$("status").textContent="Неподдерживаемый формат: "+f.name;return;}}
  $("save").disabled=true;$("status").textContent="Загружаем фотографии…";
  try{
@@ -108,14 +129,24 @@ async function save(){
    if(error)throw error;uploaded.push(data.path);
   }
   const next=($("mode").value==="replace"?[]:kept).concat(uploaded);
-  const {data,error}=await db.from("products").update({images:next,image_url:next[0]||null}).eq("id",selected.id).select("id");
-  if(error)throw error;if(!data||!data.length)throw new Error("Сервер не подтвердил сохранение. Обнови страницу и попробуй ещё раз.");
-  selected.images=next;selected.image_url=next[0]||null;
-  $("files").value="";kept=[...next];drawPhotos();$("status").textContent="Готово. Фотографии сохранены.";
-  await load();
+  const values={name,price,stock,category:$("f_category").value.trim()||null,variant:$("f_variant").value.trim()||null,pack:$("f_pack").value.trim()||null,note:$("f_note").value.trim()||null,images:next,image_url:next[0]||null,updated_at:new Date().toISOString()};
+  let query=isNew?db.from("products").insert(values).select("id"):db.from("products").update(values).eq("id",selected.id).select("id");
+  const {data,error}=await query;
+  if(error)throw error;if(!data||!data.length)throw new Error("Сервер не подтвердил сохранение.");
+  $("files").value="";$("status").textContent="Готово. Товар сохранён.";
+  selected=null;isNew=false;$("editor").hidden=true;await load();
  }catch(e){$("status").textContent="Ошибка: "+(e.message||e);}
  finally{$("save").disabled=false;}
 }
+async function deleteProduct(){
+ if(!selected||isNew)return;
+ if(!confirm("Удалить товар «"+(selected.name||"")+"»? Это действие нельзя отменить."))return;
+ $("delete").disabled=true;$("status").textContent="Удаляем товар…";
+ try{const {error}=await db.from("products").delete().eq("id",selected.id);if(error)throw error;$("editor").hidden=true;selected=null;await load();}
+ catch(e){$("status").textContent="Ошибка: "+(e.message||e);}
+ finally{$("delete").disabled=false;}
+}
+$("add").addEventListener("click",addProduct);$("delete").addEventListener("click",deleteProduct);
 $("search").addEventListener("input",draw);$("refresh").addEventListener("click",load);$("save").addEventListener("click",save);
 $("close").addEventListener("click",()=>{$("editor").hidden=true;selected=null;});
 load();

@@ -536,7 +536,35 @@ const IMAGE_BUCKET = "product-images";
 const LEGACY_IMAGE_BASE = "https://yedkbzasynqitvbavwwd.supabase.co/storage/v1/object/public/product-images/";
 
 let stockByCode = new Map(), stockLoaded = false, stockLoadError = false;
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+// Use the Supabase REST API directly. The catalog must not go blank if the optional JS CDN is unavailable.
+const supabaseHeaders={apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY,'Content-Type':'application/json'};
+const supabaseClient={
+  from(table){
+    const state={select:'*',orders:[],start:0,end:999};
+    const builder={
+      select(columns='*'){state.select=columns;return builder;},
+      order(column,opts={}){state.orders.push(column+'.'+(opts.ascending===false?'desc':'asc'));return builder;},
+      range(start,end){state.start=start;state.end=end;return (async()=>{
+        try{
+          const params=new URLSearchParams({select:state.select,order:state.orders.join(','),offset:String(state.start),limit:String(state.end-state.start+1)});
+          const response=await fetch(SUPABASE_URL+'/rest/v1/'+encodeURIComponent(table)+'?'+params.toString(),{headers:supabaseHeaders});
+          const data=await response.json();
+          if(!response.ok)return {data:null,error:{message:data.message||data.error||('HTTP '+response.status)}};
+          return {data,error:null};
+        }catch(error){return {data:null,error:{message:error.message||'Network error'}};}
+      })();}
+    };
+    return builder;
+  },
+  async rpc(name,args){
+    try{
+      const response=await fetch(SUPABASE_URL+'/rest/v1/rpc/'+encodeURIComponent(name),{method:'POST',headers:supabaseHeaders,body:JSON.stringify(args)});
+      const data=await response.json();
+      if(!response.ok)return {data:null,error:{message:data.message||data.error||('HTTP '+response.status)}};
+      return {data,error:null};
+    }catch(error){return {data:null,error:{message:error.message||'Network error'}};}
+  }
+};
 const categories=[['Все товары','✦'],['Уборка','🧽'],['Стирка','🫧'],['Косметика','🧴'],['Личная гигиена','♡'],['Для дома','⌂'],['Сладости','🍬'],['Прочее','⋯'],['Акция','★']];
 const cart={};let activeCategory='Все товары',query='';
 let capturedGpsText='';

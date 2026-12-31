@@ -641,6 +641,61 @@ main#catalog::before{
  .cart{border-radius:16px}
 }
 
+
+/* Reference-matched alpine winter scene */
+.hero{
+ min-height:390px;
+ background:
+  linear-gradient(90deg,rgba(10,35,65,.94) 0%,rgba(13,51,91,.76) 43%,rgba(16,64,105,.18) 100%),
+  radial-gradient(ellipse at 75% 30%,#d8edff 0%,#6d9fc5 19%,transparent 42%),
+  linear-gradient(155deg,#102e55 0%,#174d7d 55%,#8db7d5 100%);
+}
+.hero::before{
+ opacity:.9;
+ background:
+  radial-gradient(2px 2px at 12% 18%,#fff 98%,transparent),
+  radial-gradient(3px 3px at 32% 76%,#e9f7ff 98%,transparent),
+  radial-gradient(2px 2px at 68% 20%,#fff 98%,transparent),
+  radial-gradient(3px 3px at 90% 80%,#e9f7ff 98%,transparent),
+  radial-gradient(ellipse at 79% 90%,#eaf5fc 0 8%,transparent 8.5%),
+  linear-gradient(137deg,transparent 0 53%,#d8e9f4 53.2% 56%,transparent 56.2%),
+  linear-gradient(43deg,transparent 0 60%,#f2f8fc 60.2% 63%,transparent 63.2%);
+ background-size:180px 140px,180px 140px,180px 140px,180px 140px,100% 100%,100% 100%,100% 100%;
+}
+.hero-mark{
+ flex-basis:350px;width:350px;height:285px;
+}
+.hero-mark::before{
+ content:"";position:absolute;right:0;top:8px;width:340px;height:270px;
+ background:
+  linear-gradient(145deg,transparent 0 42%,#e7f3fa 42.2% 44%,#8eafc8 44.2% 100%);
+ clip-path:polygon(0 100%,20% 44%,29% 62%,48% 8%,66% 55%,78% 31%,100% 100%);
+ opacity:.92;filter:drop-shadow(0 10px 15px #08213b70);
+}
+.hero-mark::after{
+ content:"";position:absolute;right:3px;bottom:0;width:155px;height:210px;
+ background:linear-gradient(135deg,#f2f8fc 0 12%,#7399b3 12.5% 100%);
+ clip-path:polygon(50% 0,62% 25%,57% 25%,76% 48%,68% 48%,91% 75%,79% 75%,100% 100%,0 100%,21% 75%,9% 75%,32% 48%,24% 48%,43% 25%,38% 25%);
+ opacity:.9;filter:drop-shadow(0 8px 12px #061e3570);
+}
+.hero .hero-copy{position:relative;z-index:2}
+.hero .hero-copy h1{max-width:660px}
+main#catalog{
+ background:
+  radial-gradient(ellipse at 50% 0%,#fff 0,transparent 35%),
+  radial-gradient(ellipse at 0% 45%,#d9eaf5 0,transparent 32%),
+  radial-gradient(ellipse at 100% 75%,#d4e7f2 0,transparent 34%),
+  linear-gradient(180deg,#e7f2f9 0%,#f6fbfe 48%,#e7f1f7 100%);
+}
+@media(max-width:700px){
+ .hero{min-height:0;padding:30px 18px 26px}
+ .hero-mark{right:0;top:18px;width:120px;height:120px;opacity:.42}
+ .hero-mark::before{width:150px;height:118px;right:-15px;top:0}
+ .hero-mark::after{width:75px;height:110px;right:0;bottom:-4px}
+ .hero .hero-copy{max-width:100%}
+ .hero .hero-copy h1{max-width:290px}
+}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 </head>

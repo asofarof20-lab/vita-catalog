@@ -696,6 +696,110 @@ main#catalog{
  .hero .hero-copy h1{max-width:290px}
 }
 
+
+/* VITA winter reference layout — photographic header + frosted product glass */
+.hero{display:none!important}
+header{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:
+  linear-gradient(180deg,rgba(7,29,69,.48),rgba(9,49,105,.70)),
+  url("https://m.media-amazon.com/images/I/81jDP96J0qL._AC_UF1000%2C1000_QL80_.jpg") center 44%/cover no-repeat,
+  linear-gradient(120deg,#092858,#1d5b9d);
+ border-bottom:2px solid rgba(206,235,255,.72);
+ box-shadow:0 8px 28px rgba(3,25,62,.3);
+}
+header::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(90deg,rgba(5,26,63,.65),rgba(11,61,117,.20),rgba(4,25,60,.35));
+ backdrop-filter:saturate(1.15);
+}
+header::after{content:none!important}
+.brand,.brand b{color:#fff;text-shadow:0 2px 12px #061b43}
+.brand small,.nav{color:#e9f5ff}
+.search input{
+ background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(220,239,255,.83));
+ color:#143a70;border:2px solid rgba(226,244,255,.95);
+ box-shadow:0 5px 24px #061d4833,inset 0 1px 2px #fff;
+ backdrop-filter:blur(12px);
+}
+.search input::placeholder{color:#54749a}
+.search button{
+ color:#fff;background:linear-gradient(145deg,#2b78bd,#0d3e83);
+ border:2px solid #bfe4ff;box-shadow:0 4px 18px #061b483d;
+}
+.nav a,.nav button{color:#f4f9ff;text-shadow:0 1px 8px #061b43}
+main#catalog{
+ position:relative;isolation:isolate;
+ background:
+  linear-gradient(180deg,rgba(18,76,139,.40),rgba(24,95,166,.28) 35%,rgba(11,53,112,.42)),
+  url("https://m.media-amazon.com/images/I/81jDP96J0qL._AC_UF1000%2C1000_QL80_.jpg") center top/cover fixed,
+  #8bbde7;
+ padding:18px 22px 36px;
+}
+main#catalog::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(180deg,rgba(116,177,226,.20),rgba(9,53,120,.28));
+}
+.heading h2{color:#082e69;text-shadow:0 1px 5px #fff}
+.heading .muted{color:#123e76;text-shadow:0 1px 4px #fff}
+#sort{
+ color:#123b70;background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(211,234,255,.72));
+ border:2px solid rgba(241,249,255,.94);border-radius:17px;
+ box-shadow:0 5px 20px #07356c35,inset 0 1px 4px #fff;
+ backdrop-filter:blur(16px);
+}
+.product,.cart{
+ color:#082f69;
+ background:linear-gradient(135deg,rgba(239,249,255,.78),rgba(171,213,249,.52));
+ border:2px solid rgba(236,248,255,.88);
+ border-radius:19px;
+ box-shadow:0 10px 28px rgba(2,36,91,.28),inset 0 1px 10px rgba(255,255,255,.82);
+ backdrop-filter:blur(18px) saturate(1.2);
+}
+.product h3,.cart h2{color:#082e69;text-shadow:0 1px 4px #fff}
+.product .muted,.product .meta,.product .variant{color:#153f75}
+.product .pill,.pill{color:#fff;background:linear-gradient(120deg,#1458a4,#07377e);border:1px solid #a9d8ff;box-shadow:0 3px 10px #082c6540}
+.product-photo,.placeholder{
+ background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(207,231,250,.82));
+ border:2px solid rgba(245,251,255,.96);
+ border-radius:16px;
+ box-shadow:0 4px 15px #0c3b7630,inset 0 1px 5px #fff;
+}
+.note,.checkout-details{
+ color:#113b70;
+ background:linear-gradient(135deg,rgba(239,249,255,.84),rgba(188,221,247,.66));
+ border:1px solid rgba(245,251,255,.95);
+ border-radius:14px;backdrop-filter:blur(12px);
+}
+.form input,.form textarea,.form select{
+ color:#123b70;background:rgba(255,255,255,.86);
+ border:1px solid #c4e2fa;border-radius:11px;
+}
+.qty button,.cartRow .qty button{
+ color:#fff;background:linear-gradient(145deg,#1163b5,#082f79);
+ border:2px solid #8ccaff;box-shadow:0 4px 13px #062c6b55;
+}
+.cat{
+ color:#143d72;background:linear-gradient(145deg,rgba(255,255,255,.86),rgba(204,229,249,.75));
+ border:1px solid rgba(240,249,255,.95);border-radius:15px;
+ box-shadow:0 4px 13px #07356b25;backdrop-filter:blur(12px);
+}
+.cat.active{color:#fff;background:linear-gradient(120deg,#145fa8,#07377d);border-color:#b9e0ff}
+body::before{
+ content:"";position:fixed;inset:-10% 0 0;z-index:8;pointer-events:none;
+ background-image:
+  radial-gradient(3px 3px at 18px 32px,rgba(255,255,255,.95) 98%,transparent),
+  radial-gradient(2px 2px at 88px 118px,rgba(222,243,255,.92) 98%,transparent),
+  radial-gradient(4px 4px at 158px 58px,rgba(255,255,255,.8) 98%,transparent),
+  radial-gradient(2px 2px at 238px 178px,rgba(224,244,255,.9) 98%,transparent);
+ background-size:300px 230px;opacity:.58;animation:vitaWinterSnow 16s linear infinite;
+}
+@media(max-width:700px){
+ header{background-position:center 42%;background-size:cover}
+ main#catalog{padding:16px 12px 28px;background-attachment:scroll;background-position:center top}
+ .product,.cart{border-radius:17px}
+}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 </head>

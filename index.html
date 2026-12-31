@@ -580,6 +580,67 @@ body::before{content:"";position:fixed;inset:-20% 0 0;z-index:8;pointer-events:n
  .hero .trust span{font-size:10px}
 }
 
+
+/* VITA — frosted winter surfaces for the light catalog area */
+main#catalog{
+ position:relative;isolation:isolate;
+ background:
+  radial-gradient(ellipse at 8% 4%,#ffffff 0,transparent 34%),
+  radial-gradient(ellipse at 92% 26%,#d8eaf5 0,transparent 38%),
+  linear-gradient(145deg,#eaf3f9 0%,#f8fbfd 46%,#e3eff6 100%);
+ padding:24px 22px 34px;
+}
+main#catalog::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+ background-image:
+  radial-gradient(2px 2px at 8% 18%,#fff 98%,transparent),
+  radial-gradient(3px 3px at 28% 62%,#fff 98%,transparent),
+  radial-gradient(2px 2px at 58% 22%,#c5ddea 98%,transparent),
+  radial-gradient(3px 3px at 82% 78%,#fff 98%,transparent),
+  radial-gradient(2px 2px at 94% 38%,#c5ddea 98%,transparent);
+ background-size:220px 190px;
+}
+.heading h2{color:#183f59;text-shadow:0 1px #fff}
+.heading .muted{color:#6e8798}
+#sort{
+ background:linear-gradient(145deg,#fff,#eaf4fa);
+ border:1px solid #c8dce8;border-radius:16px;
+ box-shadow:0 5px 16px #315d7815,inset 0 1px #fff;
+}
+.product,.cart{
+ background:linear-gradient(145deg,#ffffffed 0%,#edf6fbe8 100%);
+ border:1px solid #c9dce8;
+ box-shadow:0 10px 28px #315d7818,inset 0 1px #fff;
+ backdrop-filter:blur(10px);
+}
+.product{border-radius:18px}
+.cart{border-radius:18px}
+.product h3,.heading h2,.cart h2{color:#204d68}
+.cat{
+ background:linear-gradient(145deg,#fff,#edf5fa);
+ border-color:#cbdde8;border-radius:14px;
+ box-shadow:0 3px 10px #315d7810;
+}
+.cat.active{background:linear-gradient(120deg,#244f6a,#397795);color:#fff}
+.pill{background:#326783}
+.placeholder{
+ background:linear-gradient(145deg,#f9fcfe,#e8f2f8);
+ border:1px solid #cbdde8;border-radius:14px;
+}
+.checkout-details{
+ background:linear-gradient(135deg,#eaf4f9,#f8fbfd);
+ border:1px solid #cbdde8;border-radius:15px;
+}
+.form input,.form textarea,.form select{
+ border-radius:11px;border-color:#c8dbe7;background:#fff;
+}
+.note{background:#edf5fa;color:#456b82;border-color:#cbdfe9;border-radius:12px}
+@media(max-width:700px){
+ main#catalog{padding:18px 12px 28px}
+ .product{border-radius:16px}
+ .cart{border-radius:16px}
+}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 </head>
